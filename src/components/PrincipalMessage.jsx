@@ -1,31 +1,39 @@
-// src/PrincipalMessage.js
-import React from 'react';
+import { Link } from 'react-router-dom';
 import PrincipalImage from '../assets/principal.png';
 
 const PrincipalMessage = () => {
   return (
-    <div className="flex flex-col md:flex-row items-center md:items-start p-8 bg-white shadow-lg rounded-lg">
+    <div className="grid grid-cols-1 md:grid-cols-12 border border-stone-300 bg-white items-center">
       {/* Image Section */}
-      <div className="flex-shrink-0">
+      <div className="md:col-span-4 p-6 sm:p-8 border-b md:border-b-0 md:border-r border-stone-200 flex justify-center bg-[#FAF9F6]">
         <img
-           src={PrincipalImage} // Replace with your image path
+          src={PrincipalImage}
           alt="Principal"
-          className="w-48 h-48 rounded-lg object-cover md:mr-8"
+          className="w-48 h-48 sm:w-56 sm:h-56 object-cover border border-stone-300"
         />
       </div>
+
       {/* Text Section */}
-      <div className="mt-4 md:mt-0 md:ml-8">
-        <h2 className="text-3xl font-bold mb-2">Message From The Principal</h2>
-        <div className="h-1 w-12 bg-green-500 mb-4"></div>
-        <p className="text-gray-700 mb-4">
-          Welcome to St. Joseph’s English Academy. We are serving in education sector at local level base since 1999. We are very pleased to be part of this community and enjoy the close relationships that we have with our locality in serving students.
+      <div className="md:col-span-8 p-8 sm:p-10 text-left">
+        <span className="ty-kicker text-green-700 block mb-2">
+          03 — Institutional Welcome
+        </span>
+        <h2 className="ty-section-heading text-stone-900 mb-3">
+          Message From The Principal
+        </h2>
+        <div className="h-0.5 w-12 bg-green-600 mb-5"></div>
+        <p className="ty-body text-stone-700 mb-4 max-w-[65ch]">
+          Welcome to our school. We have been serving in the education sector at the local level since 1999. We are very pleased to be part of this community and enjoy the close relationships that we have with our locality in serving students.
         </p>
-        <p className="text-gray-700 mb-4">
-          Our school continues to garner for the individual work we are accomplishing with students daily with the many options we provide.
+        <p className="ty-body text-stone-700 mb-6 max-w-[65ch]">
+          Our school continues to garner recognition for the individual work we are accomplishing with students daily with the many options we provide.
         </p>
-        <a href="#" className="text-green-600 hover:text-green-800 font-medium underline">
+        <Link
+          to="/about"
+          className="editorial-link text-green-700 hover:text-green-900 font-semibold text-sm"
+        >
           Know More About Us →
-        </a>
+        </Link>
       </div>
     </div>
   );

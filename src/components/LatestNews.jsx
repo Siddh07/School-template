@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { FaArrowRight } from 'react-icons/fa';
 import postImage8 from './posts/post-8.jpg';
 import postImage9 from './posts/post-9.jpg';
 import postImage10 from './posts/post-10.jpg';
@@ -10,58 +11,82 @@ const LatestNews = () => {
   const location = useLocation();
 
   useEffect(() => {
-    // Sorting posts by postId in descending order and selecting the top 3
-    const sortedPosts = postsData.posts.sort((a, b) => b.postId - a.postId).slice(0, 3);
+    const sortedPosts = [...postsData.posts]
+      .sort((a, b) => Number(b.postId) - Number(a.postId))
+      .slice(0, 3);
     setPosts(sortedPosts);
   }, []);
 
   const images = {
-    "8": postImage8,
-    "9": postImage9,
-    "10": postImage10
+    '8': postImage8,
+    '9': postImage9,
+    '10': postImage10,
   };
 
   const truncateDescription = (description) => {
     const words = description.split(' ');
-    if (words.length > 5) {
-      return words.slice(0, 5).join(' ') + '...';
+    if (words.length > 14) {
+      return words.slice(0, 14).join(' ') + '...';
     }
     return description;
   };
 
-  const isNewsPage = location.pathname.startsWith('/School-template/news');
+  const isNewsPage = location.pathname.toLowerCase().includes('/news');
 
   return (
-    <div className="mx-auto max-w-7xl p-8">
-      {/* w is for the width of the box and adjisting it to the desigred length */}
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-3xl text-gray-700 font-bold">Latest News</h2>
+    <div className="mx-auto max-w-7xl py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 pb-5 border-b border-stone-300 gap-4 reveal-on-scroll">
+        <div className="text-left">
+          <span className="ty-kicker text-indigo-800 block mb-1.5">
+            04 — Campus Dispatches
+          </span>
+          <h2 className="ty-section-heading text-stone-900">
+            Latest News
+          </h2>
+        </div>
         {!isNewsPage && (
-          <a 
-            href="/School-template/news" 
-            className="text-gray-200 inline-block rounded border-2 bg-indigo-600 px-2 py-1 hover:border-blue-700 hover:bg-gray-100 hover:text-blue-700 transition duration-500 ease-in-out"
+          <Link
+            to="/news"
+            className="inline-flex items-center gap-2 self-start sm:self-auto border border-indigo-900 bg-indigo-900 text-white px-5 py-2.5 text-sm font-semibold hover:bg-white hover:text-indigo-900 transition-colors duration-300"
           >
-            All News
-          </a>
+            <span>All News</span>
+            <FaArrowRight className="text-xs" />
+          </Link>
         )}
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 px-2 md:px-32">
-        {posts.map(post => (
-          <a 
-            key={post.postId} 
-            href={`/School-template/post/${post.postId}`} 
-            className="bg-white shadow-md transition duration-350 ease-in-out transform hover:-translate-y-1 hover:scale-105 block"
+
+      <div className="grid grid-cols-1 md:grid-cols-3 border border-stone-300 divide-y md:divide-y-0 md:divide-x divide-stone-300 bg-[#FAF9F6]">
+        {posts.map((post) => (
+          <Link
+            key={post.postId}
+            to={`/post/${post.postId}`}
+            className="group p-6 sm:p-7 flex flex-col justify-between bg-white hover:bg-[#FAF9F6] transition-colors duration-200 text-left"
           >
-            <img 
-              src={images[post.postId]} 
-              alt={post.heading} 
-              className="w-full h-48 object-cover" 
-            />
-            <div className='p-4'>
-              <h3 className="text-lg font-semibold">{post.heading}</h3>
-              <p className="text-md text-gray-600">{truncateDescription(post.description)}</p>
+            <div>
+              <div className="flex items-center justify-between ty-support text-stone-500 mb-3">
+                <span>{new Date(post.datePublished).toLocaleDateString()}</span>
+                <span>{post.author?.name}</span>
+              </div>
+              <div className="h-48 overflow-hidden border border-stone-200 mb-5 bg-stone-100">
+                <img
+                  src={images[post.postId]}
+                  alt={post.heading}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <h3 className="ty-card-heading text-stone-900 group-hover:text-indigo-800 transition-colors mb-2.5">
+                {post.heading}
+              </h3>
+              <p className="ty-body text-stone-600">
+                {truncateDescription(post.description)}
+              </p>
             </div>
-          </a>
+
+            <div className="mt-6 pt-4 border-t border-stone-200 flex items-center justify-between ty-support font-semibold text-indigo-900">
+              <span>Read Dispatch</span>
+              <FaArrowRight className="transform group-hover:translate-x-1 transition-transform text-xs" />
+            </div>
+          </Link>
         ))}
       </div>
     </div>

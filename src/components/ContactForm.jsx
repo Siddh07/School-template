@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 const ContactForm = () => {
   const initialFormData = {
@@ -6,7 +6,8 @@ const ContactForm = () => {
     lastName: '',
     email: '',
     phone: '',
-    message: ''
+    department: 'General Inquiry',
+    message: '',
   };
 
   const [formData, setFormData] = useState(initialFormData);
@@ -30,34 +31,57 @@ const ContactForm = () => {
       method: 'POST',
       body: JSON.stringify(formData),
       headers: {
-        'Content-Type': 'application/json'
-      }
+        'Content-Type': 'application/json',
+      },
     })
-    .then(response => response.json())
-    .then(data => {
-      setIsSubmitted(true);
-      setFormData(initialFormData);
-      setIsSubmitting(false);
-      setTimeout(() => {
-        setIsSubmitted(false);
-      }, 60000);
-    })
-    .catch((error) => {
-      setIsSubmitting(false);
-    });
+      .then((response) => response.json())
+      .then(() => {
+        setIsSubmitted(true);
+        setFormData(initialFormData);
+        setIsSubmitting(false);
+        setTimeout(() => {
+          setIsSubmitted(false);
+        }, 60000);
+      })
+      .catch(() => {
+        setIsSubmitting(false);
+      });
   };
 
   return (
-    <div className="max-w-lg mx-auto mt-8">
-      <form onSubmit={handleSubmit} className="bg-white shadow-md rounded px-8 pt-6 pb-8">
-        <h2 className="text-2xl font-bold mb-4 text-gray-800 text-center">Contact Us</h2>
-        <div className="mb-4 flex">
-          <div className="w-1/2 mr-1">
-            <label className="block text-gray-700 text-xl font-bold mb-2" htmlFor="firstName">
+    <div className="w-full">
+      <form
+        onSubmit={handleSubmit}
+        className="bg-[#FAF9F6] border border-stone-300 p-6 sm:p-8 text-left"
+      >
+        <div className="mb-6 pb-3 border-b border-stone-300 flex items-baseline justify-between gap-2">
+          <h2 className="ty-subheading text-stone-900">
+            Contact Us
+          </h2>
+          <span className="ty-support text-stone-500">
+            Response within 1–2 school days
+          </span>
+        </div>
+
+        {isSubmitted && (
+          <div className="mb-6 p-4 bg-green-50 border border-green-300 text-green-900 ty-support">
+            <p className="font-semibold">Thank you for contacting our school.</p>
+            <p className="mt-0.5 text-green-800">
+              Your inquiry has been received by our administration office.
+            </p>
+          </div>
+        )}
+
+        <div className="mb-5 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label
+              className="block text-stone-700 ty-support font-medium mb-2"
+              htmlFor="firstName"
+            >
               First Name
             </label>
             <input
-              className="shadow appearance-none text-lg border-b border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+              className="appearance-none ty-body bg-white border-b-2 border-stone-300 focus:border-indigo-900 w-full py-2.5 px-3 text-stone-800 leading-tight focus:outline-none transition-colors"
               id="firstName"
               type="text"
               name="firstName"
@@ -66,12 +90,15 @@ const ContactForm = () => {
               required
             />
           </div>
-          <div className="w-1/2 ml-1">
-            <label className="block text-gray-700 text-xl font-bold mb-2" htmlFor="lastName">
+          <div>
+            <label
+              className="block text-stone-700 ty-support font-medium mb-2"
+              htmlFor="lastName"
+            >
               Last Name
             </label>
             <input
-              className="shadow appearance-none text-lg border-b border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+              className="appearance-none ty-body bg-white border-b-2 border-stone-300 focus:border-indigo-900 w-full py-2.5 px-3 text-stone-800 leading-tight focus:outline-none transition-colors"
               id="lastName"
               type="text"
               name="lastName"
@@ -81,13 +108,17 @@ const ContactForm = () => {
             />
           </div>
         </div>
-        <div className="mb-4 flex">
-          <div className="w-1/2 mr-1">
-            <label className="block text-gray-700 text-xl font-bold mb-2" htmlFor="email">
+
+        <div className="mb-5 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label
+              className="block text-stone-700 ty-support font-medium mb-2"
+              htmlFor="email"
+            >
               Email
             </label>
             <input
-              className="shadow appearance-none text-lg border-b border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+              className="appearance-none ty-body bg-white border-b-2 border-stone-300 focus:border-indigo-900 w-full py-2.5 px-3 text-stone-800 leading-tight focus:outline-none transition-colors"
               id="email"
               type="email"
               name="email"
@@ -96,12 +127,15 @@ const ContactForm = () => {
               required
             />
           </div>
-          <div className="w-1/2 ml-1">
-            <label className="block text-gray-700 text-xl font-bold mb-2" htmlFor="phone">
+          <div>
+            <label
+              className="block text-stone-700 ty-support font-medium mb-2"
+              htmlFor="phone"
+            >
               Phone
             </label>
             <input
-              className="shadow appearance-none text-lg border-b border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+              className="appearance-none ty-body bg-white border-b-2 border-stone-300 focus:border-indigo-900 w-full py-2.5 px-3 text-stone-800 leading-tight focus:outline-none transition-colors"
               id="phone"
               type="text"
               placeholder="Optional"
@@ -111,12 +145,37 @@ const ContactForm = () => {
             />
           </div>
         </div>
+
+        <div className="mb-5">
+          <label
+            className="block text-stone-700 ty-support font-medium mb-2"
+            htmlFor="department"
+          >
+            Department / Topic
+          </label>
+          <select
+            id="department"
+            name="department"
+            value={formData.department}
+            onChange={handleChange}
+            className="ty-body bg-white border-b-2 border-stone-300 focus:border-indigo-900 w-full py-2.5 px-3 text-stone-800 leading-tight focus:outline-none transition-colors"
+          >
+            <option value="General Inquiry">General Inquiry</option>
+            <option value="Admissions & Campus Tour">Admissions &amp; Campus Tour</option>
+            <option value="Academics & Curriculum">Academics &amp; Curriculum</option>
+            <option value="Student Welfare & Counseling">Student Welfare &amp; Counseling</option>
+          </select>
+        </div>
+
         <div className="mb-6">
-          <label className="block text-gray-700 text-xl font-bold mb-2" htmlFor="message">
+          <label
+            className="block text-stone-700 ty-support font-medium mb-2"
+            htmlFor="message"
+          >
             Message
           </label>
           <textarea
-            className="shadow appearance-none text-lg border-b border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+            className="appearance-none ty-body bg-white border-b-2 border-stone-300 focus:border-indigo-900 w-full py-2.5 px-3 text-stone-800 leading-tight focus:outline-none transition-colors"
             id="message"
             placeholder="Something to chat about."
             name="message"
@@ -126,14 +185,20 @@ const ContactForm = () => {
             required
           ></textarea>
         </div>
-        <div className="flex items-center justify-center">
+
+        <div className="flex items-center justify-between gap-4">
           <button
-            className={`border-2 bg-indigo-700 hover:bg-white hover:border-indigo-700 hover:text-indigo-700 text-lg text-white font-bold py-2 px-5 rounded transition duration-500 focus:outline-none focus:shadow-outline ${isSubmitting || isSubmitted ? 'opacity-50 cursor-not-allowed' : ''}`}
+            className={`border border-indigo-900 bg-indigo-900 hover:bg-white hover:text-indigo-900 text-[15px] text-white font-semibold py-2.5 px-7 transition-colors duration-300 focus:outline-none ${
+              isSubmitting || isSubmitted ? 'opacity-50 cursor-not-allowed' : ''
+            }`}
             type="submit"
             disabled={isSubmitting || isSubmitted}
           >
-            {isSubmitting ? 'Submitting...' : (isSubmitted ? 'Submitted' : 'Submit')}
+            {isSubmitting ? 'Submitting...' : isSubmitted ? 'Submitted' : 'Submit'}
           </button>
+          <span className="ty-support text-stone-500">
+            Direct line: (123) 456-7890
+          </span>
         </div>
       </form>
     </div>

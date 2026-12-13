@@ -7,6 +7,8 @@ const useCountUp = (startValues, endValues, duration) => {
       const countUp = new CountUp(index.toString(), endValues[index], {
         startVal: startVal,
         duration: duration,
+        enableScrollSpy: true,
+        scrollSpyOnce: true,
       });
 
       if (!countUp.error) {
