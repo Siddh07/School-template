@@ -7,7 +7,7 @@ const repoName = process.env.GITHUB_REPOSITORY
   : '/School-template/'
 
 // https://vitejs.dev/config/
-export default defineConfig({
-  base: process.env.NODE_ENV === 'production' ? repoName : '/',
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? repoName : '/',
   plugins: [react()],
-})
+}))
